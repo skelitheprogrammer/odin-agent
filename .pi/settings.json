@@ -1,0 +1,48 @@
+{
+  "extensions": [
+    "/home/dosynk/.pi/agent/extensions/odin.ts",
+    "+/home/dosynk/.pi/agent/extensions/odin.ts",
+    "/home/dosynk/.pi/agent/extensions/herdr-agent-state.ts",
+    "-/home/dosynk/.pi/agent/extensions/herdr-agent-state.ts"
+  ],
+  "skills": [
+    "/home/dosynk/.pi/agent/skills/odin/SKILL.md",
+    "+/home/dosynk/.pi/agent/skills/odin/SKILL.md",
+    "/home/dosynk/.pi/agent/skills/odin-attributes/SKILL.md",
+    "+/home/dosynk/.pi/agent/skills/odin-attributes/SKILL.md",
+    "/home/dosynk/.pi/agent/skills/odin-directives/SKILL.md",
+    "+/home/dosynk/.pi/agent/skills/odin-directives/SKILL.md",
+    "/home/dosynk/.pi/agent/skills/odin-fmt/SKILL.md",
+    "+/home/dosynk/.pi/agent/skills/odin-fmt/SKILL.md",
+    "/home/dosynk/.pi/agent/skills/odin-log/SKILL.md",
+    "+/home/dosynk/.pi/agent/skills/odin-log/SKILL.md",
+    "/home/dosynk/.pi/agent/skills/odin-math/SKILL.md",
+    "+/home/dosynk/.pi/agent/skills/odin-math/SKILL.md",
+    "/home/dosynk/.pi/agent/skills/odin-mem/SKILL.md",
+    "+/home/dosynk/.pi/agent/skills/odin-mem/SKILL.md",
+    "/home/dosynk/.pi/agent/skills/odin-optimize/SKILL.md",
+    "+/home/dosynk/.pi/agent/skills/odin-optimize/SKILL.md",
+    "/home/dosynk/.pi/agent/skills/odin-sdl3/SKILL.md",
+    "+/home/dosynk/.pi/agent/skills/odin-sdl3/SKILL.md",
+    "/home/dosynk/.pi/agent/skills/odin-syntax/SKILL.md",
+    "+/home/dosynk/.pi/agent/skills/odin-syntax/SKILL.md",
+    "/home/dosynk/.pi/agent/skills/odin-testing/SKILL.md",
+    "+/home/dosynk/.pi/agent/skills/odin-testing/SKILL.md"
+  ],
+  "packages": [
+    {
+      "source": "npm:pi-herdsman",
+      "autoload": false,
+      "extensions": [
+        "-dist/index.js"
+      ],
+      "skills": [
+        "-skills/agent-definitions/SKILL.md",
+        "-skills/agent-specialization-audit/SKILL.md",
+        "-skills/herdsman-guide/SKILL.md",
+        "-skills/herdsman-upgrade/SKILL.md",
+        "-skills/machine-pairing/SKILL.md"
+      ]
+    }
+  ]
+}
