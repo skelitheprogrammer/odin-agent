@@ -1,0 +1,9 @@
+{
+	"$schema": "https://raw.githubusercontent.com/DanielGavin/ols/master/misc/ols.schema.json",
+	"collections": [
+		{ "name": "core", "path": "/usr/lib/odin/core" },
+		{ "name": "vendor", "path": "/usr/lib/odin/vendor" },
+		{ "name": "shared", "path": "/usr/lib/odin/shared" }
+	],
+	"checker_path": [ "src" ]
+}

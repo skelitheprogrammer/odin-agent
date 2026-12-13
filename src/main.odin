@@ -1,6 +1,6 @@
 package main
 
-import flags "core:flags"
+import "core:flags"
 import "core:fmt"
 import "core:log"
 import "core:os"
@@ -12,18 +12,10 @@ main :: proc() {
 	defer log.destroy_console_logger(logger)
 	context.logger = logger
 
-	cfg: Config
+	cfg := DEFAULT_CONFIG
 	if err := flags.parse(&cfg, os.args[1:], flags.Parsing_Style.Unix); err != nil {
 		switch v in err {
-		case flags.Parse_Error:
-			log.errorf("flags: {}", err)
-			fmt.println(USAGE)
-			os.exit(2)
-		case flags.Open_File_Error:
-			log.errorf("flags: {}", err)
-			fmt.println(USAGE)
-			os.exit(2)
-		case flags.Validation_Error:
+		case flags.Parse_Error, flags.Open_File_Error, flags.Validation_Error:
 			log.errorf("flags: {}", err)
 			fmt.println(USAGE)
 			os.exit(2)
@@ -33,15 +25,13 @@ main :: proc() {
 		}
 	}
 
-	if cfg.url == "" {
-		cfg.url = "http://127.0.0.1:8080/v1"
-	}
 	if cfg.prompt == "" {
 		log.errorf("--prompt is required")
 		fmt.println(USAGE)
 		os.exit(2)
 	}
 
+	state: Stream_State
 	url := fmt.aprintf("%s/chat/completions", cfg.url)
 	req := ChatRequest {
 		model    = cfg.model,
@@ -49,7 +39,7 @@ main :: proc() {
 		stream   = true,
 	}
 
-	if e := run_stream(url, req); e != nil {
+	if e := run_stream(url, req, &state); e != nil {
 		switch v in e.? {
 		case Connection:
 			log.errorf("connection failed: {}", v.code)
@@ -68,6 +58,6 @@ main :: proc() {
 			os.exit(2)
 		}
 	}
-	log.infof("stream complete: {} tokens", sse.tokens)
-}
 
+	log.infof("stream complete: {} tokens", state.tokens)
+}

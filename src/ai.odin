@@ -1,10 +1,10 @@
 package main
 
-import c "core:c/libc"
-import json "core:encoding/json"
-import flags "core:flags"
-import strings "core:strings"
-import curl "vendor:curl"
+import "core:c/libc"
+import "core:encoding/json"
+import "core:flags"
+import "core:strings"
+import "vendor:curl"
 
 // --- Conversation types ---
 
@@ -55,7 +55,7 @@ Connection :: struct {
 	code: curl.code,
 }
 HttpStatus :: struct {
-	status: c.long,
+	status: libc.long,
 	body:   string,
 }
 JsonEncode :: struct {
@@ -114,30 +114,18 @@ WireNoModel :: struct {
 // Encode the request to the OpenAI wire format. Empty model is omitted.
 encode_request :: proc(req: ChatRequest) -> ([]byte, json.Marshal_Error) {
 	msgs := make([]WireMessage, len(req.messages))
-	for m, i in req.messages {
-		msgs[i] = WireMessage{role_name(m.role), m.content}
-	}
-	if req.model == "" {
-		return json.marshal(WireNoModel{messages = msgs, stream = req.stream})
-	}
+	for m, i in req.messages do msgs[i] = WireMessage{role_name(m.role), m.content}
+	if req.model == "" do return json.marshal(WireNoModel{messages = msgs, stream = req.stream})
 	return json.marshal(WireWithModel{model = req.model, messages = msgs, stream = req.stream})
 }
 
 // Parse one SSE data line into a StreamEvent.
 parse_stream_line :: proc(line: string) -> StreamEvent {
-	if len(line) > 5 && line[:5] == "data:" {
-		payload := line[5:]
-		if strings.trim(payload, " \t\r\n") == "[DONE]" {
-			return Done{}
-		}
-		chunk: ChatChunk
-		if err := json.unmarshal_string(payload, &chunk); err == nil {
-			if len(chunk.choices) > 0 && chunk.choices[0].delta.content != "" {
-				return DeltaToken{chunk.choices[0].delta.content}
-			}
-		}
-		return Malformed{line}
-	}
-	return Malformed{line}
+	if len(line) <= 5 || line[:5] != "data:" do return Malformed{line}
+	payload := strings.trim(line[5:], " \t\r\n")
+	if payload == "[DONE]" do return Done{}
+	chunk: ChatChunk
+	if err := json.unmarshal_string(payload, &chunk); err != nil do return Malformed{payload}
+	if len(chunk.choices) > 0 && chunk.choices[0].delta.content != "" do return DeltaToken{chunk.choices[0].delta.content}
+	return Malformed{payload}
 }
-
