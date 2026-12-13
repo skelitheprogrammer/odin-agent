@@ -5,14 +5,15 @@ import flags "core:flags"
 import "core:log"
 import "core:os"
 
-USAGE :: "usage: ai-client --url URL --prompt TEXT [--model MODEL]"
+USAGE :: "usage: odin-agent --url URL --prompt TEXT [--model MODEL]"
 
 main :: proc() {
 	logger := log.create_console_logger(.Info)
 	defer log.destroy_console_logger(logger)
+	context.logger = logger
 
 	cfg: Config
-	if err := flags.parse(&cfg, os.args[1:]); err != nil {
+	if err := flags.parse(&cfg, os.args[1:], flags.Parsing_Style.Unix); err != nil {
 		switch v in err {
 		case flags.Parse_Error:
 			log.errorf("flags: {}", err)
