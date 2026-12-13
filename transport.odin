@@ -1,13 +1,20 @@
 package main
 
 import c "core:c/libc"
-import curl "vendor:curl"
 import "core:strings"
+import curl "vendor:curl"
 
 // Performs one streaming POST with libcurl.
 // Response bytes are delivered to cb as they arrive. Returns the curl result
 // code and the final HTTP status. cb matches libcurl's fwrite-style callback.
-post :: proc(url: string, body: []byte, cb: proc "c" (data: rawptr, size: c.size_t, nmemb: c.size_t) -> c.size_t) -> (code: curl.code, status: c.long) {
+post :: proc(
+	url: string,
+	body: []byte,
+	cb: proc "c" (data: rawptr, size: c.size_t, nmemb: c.size_t) -> c.size_t,
+) -> (
+	code: curl.code,
+	status: c.long,
+) {
 	h := curl.easy_init()
 	if h == nil {
 		return .E_FAILED_INIT, 0
@@ -36,3 +43,4 @@ post :: proc(url: string, body: []byte, cb: proc "c" (data: rawptr, size: c.size
 	curl.easy_getinfo(h, .RESPONSE_CODE, &st)
 	return rc, st
 }
+

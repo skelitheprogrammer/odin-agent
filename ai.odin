@@ -1,14 +1,18 @@
 package main
 
 import c "core:c/libc"
-import curl "vendor:curl"
-import flags "core:flags"
 import json "core:encoding/json"
+import flags "core:flags"
 import strings "core:strings"
+import curl "vendor:curl"
 
 // --- Conversation types ---
 
-Role :: enum { system, user, assistant }
+Role :: enum {
+	system,
+	user,
+	assistant,
+}
 
 ChatMessage :: struct {
 	role:    Role,
@@ -29,9 +33,13 @@ StreamEvent :: union {
 	Malformed,
 }
 
-DeltaToken :: struct { text: string }
-Done       :: struct {}
-Malformed  :: struct { line: string }
+DeltaToken :: struct {
+	text: string,
+}
+Done :: struct {}
+Malformed :: struct {
+	line: string,
+}
 
 // --- Unified error union: every failure from curl, JSON, and flags ---
 
@@ -43,11 +51,22 @@ ClientError :: union {
 	FlagFailure,
 }
 
-Connection    :: struct { code: curl.code }
-HttpStatus    :: struct { status: c.long, body: string }
-JsonEncode    :: struct { err: json.Marshal_Error }
-JsonDecode    :: struct { err: json.Unmarshal_Error }
-FlagFailure   :: struct { err: flags.Error }
+Connection :: struct {
+	code: curl.code,
+}
+HttpStatus :: struct {
+	status: c.long,
+	body:   string,
+}
+JsonEncode :: struct {
+	err: json.Marshal_Error,
+}
+JsonDecode :: struct {
+	err: json.Unmarshal_Error,
+}
+FlagFailure :: struct {
+	err: flags.Error,
+}
 
 // Wire chunk shape of an OpenAI-compatible streaming response.
 
@@ -67,17 +86,30 @@ Delta :: struct {
 
 role_name :: proc(r: Role) -> string {
 	switch r {
-	case .system:    return "system"
-	case .user:      return "user"
-	case .assistant: return "assistant"
+	case .system:
+		return "system"
+	case .user:
+		return "user"
+	case .assistant:
+		return "assistant"
 	}
 	return "user"
 }
 
 // Wire messages: role as plain string, matching the OpenAI JSON shape.
-WireMessage :: struct { role: string, content: string }
-WireWithModel :: struct { model: string, messages: []WireMessage, stream: bool }
-WireNoModel   :: struct { messages: []WireMessage, stream: bool }
+WireMessage :: struct {
+	role:    string,
+	content: string,
+}
+WireWithModel :: struct {
+	model:    string,
+	messages: []WireMessage,
+	stream:   bool,
+}
+WireNoModel :: struct {
+	messages: []WireMessage,
+	stream:   bool,
+}
 
 // Encode the request to the OpenAI wire format. Empty model is omitted.
 encode_request :: proc(req: ChatRequest) -> ([]byte, json.Marshal_Error) {
@@ -108,3 +140,4 @@ parse_stream_line :: proc(line: string) -> StreamEvent {
 	}
 	return Malformed{line}
 }
+

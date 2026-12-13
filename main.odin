@@ -1,7 +1,7 @@
 package main
 
-import "core:fmt"
 import flags "core:flags"
+import "core:fmt"
 import "core:log"
 import "core:os"
 
@@ -70,3 +70,4 @@ main :: proc() {
 	}
 	log.infof("stream complete: {} tokens", sse.tokens)
 }
+

@@ -1,16 +1,16 @@
 package main
 
+import runtime "base:runtime"
 import c "core:c/libc"
 import "core:fmt"
 import "core:log"
-import runtime "base:runtime"
 
 // Accumulates response bytes and processes complete SSE lines as they arrive.
 Stream_State :: struct {
-	buf: [dynamic]byte,
-	scan: int,
+	buf:    [dynamic]byte,
+	scan:   int,
 	tokens: int,
-	done: bool,
+	done:   bool,
 }
 
 // Package-level mutable state for the in-flight stream (colon declaration).
@@ -20,7 +20,7 @@ sse: Stream_State
 write_cb :: proc "c" (data: rawptr, size: c.size_t, nitems: c.size_t) -> c.size_t {
 	context = runtime.default_context()
 	total := int(size * nitems)
-	p := cast([ ^]byte)data
+	p := cast([^]byte)data
 	for i in 0 ..< total {
 		append(&sse.buf, p[i])
 	}
@@ -72,7 +72,7 @@ run_stream :: proc(url: string, req: ChatRequest) -> Maybe(ClientError) {
 		full := string(sse.buf[:])
 		snippet := full
 		if len(snippet) > 512 {
-			snippet = snippet[len(snippet)-512:]
+			snippet = snippet[len(snippet) - 512:]
 		}
 		return HttpStatus{status = status, body = snippet}
 	}
@@ -84,3 +84,4 @@ run_stream :: proc(url: string, req: ChatRequest) -> Maybe(ClientError) {
 	fmt.println()
 	return nil
 }
+
