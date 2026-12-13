@@ -46,11 +46,11 @@ You want a simple AI caller in Odin. It sends one prompt to your RustingStrata i
 
 ## Steps
 
-- [ ] `git init` and add `.gitignore` (binary output).
-- [ ] Write `ai.odin`: types, enums, unions.
-- [ ] Write `transport.odin` and `stream.odin`.
-- [ ] Write `config.odin`, then `main.odin` as the entry.
-- [ ] `odin check .` then `odin build .`.
+- [x] `git init` and add `.gitignore` (binary output).
+- [x] Write `ai.odin`: types, enums, unions.
+- [x] Write `transport.odin` and `stream.odin`.
+- [x] Write `config.odin`, then `main.odin` as the entry.
+- [x] `odin check .` then `odin build .`.
 - [ ] Manual run against the local RustingStrata server.
 
 ## Verification
