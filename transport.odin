@@ -20,6 +20,11 @@ post :: proc(url: string, body: []byte, cb: proc "c" (data: rawptr, size: c.size
 		curl.easy_setopt(h, .POSTFIELDS, cast(rawptr)(&body[0]))
 		curl.easy_setopt(h, .POSTFIELDSIZE, cast(c.long)len(body))
 	}
+
+	headers := curl.slist_append(nil, strings.clone_to_cstring("Content-Type: application/json"))
+	defer curl.slist_free_all(headers)
+	curl.easy_setopt(h, .HTTPHEADER, headers)
+
 	curl.easy_setopt(h, .NOPROGRESS, cast(c.long)1)
 	curl.easy_setopt(h, .WRITEFUNCTION, cb)
 
