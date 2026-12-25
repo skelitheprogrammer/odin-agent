@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "odin_agent",
+  "project_id": "489957bf-4964-41da-8f4a-74fe7edd4516"
+}
