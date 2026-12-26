@@ -9,7 +9,7 @@ Config :: struct {
 
 // Defaults. Missing flags keep these values; flags.parse overrides them.
 DEFAULT_CONFIG :: Config{
-	url    = "http://127.0.0.1:8080/v1",
+	url    = "http://127.0.0.1:9931/v1",
 	prompt = "",
 	model  = "",
 }

@@ -1,6 +1,11 @@
 odin-agent
 *.o
 
+# Agent harness local state
+.pi/
+.sessions/
+plans/
+
 # Beads / Dolt files (added by bd init)
 .dolt/
 *.db
